@@ -5,11 +5,13 @@ import com.example.system_design_practice.meetroomreservation.model.Booking;
 import com.example.system_design_practice.meetroomreservation.model.MeetingRoom;
 import com.example.system_design_practice.meetroomreservation.model.TimeSlot;
 import com.example.system_design_practice.meetroomreservation.repository.MeetingRoomRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.locks.Lock;
 
+@Service
 public class MeetingRoomService {
 
     private final MeetingRoomRepository meetingRoomRepository;
@@ -53,11 +55,14 @@ public class MeetingRoomService {
 
 
         if(!isSlotAvailable) {
+            System.out.println("Room already booked by another emp :");
             return false;
         }
 
             Booking booking = bookingService.createBooking(empId, roomId, timeSlot);
             employeeService.addBookingToEmployee(empId, booking);
+            meetingRoomOptional.get().bookedTimeSlot.add(booking.timeSlot);
+            System.out.println("Room Successfully booked by empId  " + booking.empId + "and roomId: " + booking.meetingRoomId);
             return true;
 
         } catch (Exception e) {

@@ -30,4 +30,8 @@ public class BookingService {
             return booking;
         }) != null;
     }
+
+    public Booking getBookingById(int bookingId){
+        return bookingMap.get(bookingId);
+    }
 }
