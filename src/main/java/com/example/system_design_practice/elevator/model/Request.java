@@ -1,17 +1,12 @@
 package com.example.system_design_practice.elevator.model;
 
-import lombok.Getter;
-import lombok.Setter;
-
-@Getter
-@Setter
 public class Request {
 
+    public Direction direction;
     public int requestedFloor;
-    public DirectionEnum directionEnum;
 
-    public Request(int floor, DirectionEnum dir) {
+    public Request(Direction direction, int floor){
+        this.direction = direction;
         this.requestedFloor = floor;
-        this.directionEnum = dir;
     }
 }
